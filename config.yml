@@ -1,0 +1,244 @@
+# BBOT Recon Templates Configuration
+# This file defines how BBOT maps detected technologies to templates
+
+version: "1.0.0"
+
+# Template mappings: regex patterns to template files
+templates:
+  mapping:
+    # Web Servers
+    - pattern: "(?i)nginx"
+      template: "web/nginx.md"
+      category: "web"
+      description: "Nginx web server"
+
+    - pattern: "(?i)apache"
+      template: "web/apache.md"
+      category: "web"
+      description: "Apache HTTP Server"
+
+    - pattern: "(?i)iis|microsoft.*httpd"
+      template: "web/iis.md"
+      category: "web"
+      description: "Microsoft IIS"
+
+    # CMS / Web Applications
+    - pattern: "(?i)wordpress"
+      template: "web/wordpress.md"
+      category: "cms"
+      description: "WordPress CMS"
+
+    - pattern: "(?i)drupal"
+      template: "web/drupal.md"
+      category: "cms"
+      description: "Drupal CMS"
+
+    - pattern: "(?i)joomla"
+      template: "web/joomla.md"
+      category: "cms"
+      description: "Joomla CMS"
+
+    # Python Frameworks
+    - pattern: "(?i)django"
+      template: "framework/django.md"
+      category: "framework"
+      description: "Django Python framework"
+
+    - pattern: "(?i)flask"
+      template: "framework/flask.md"
+      category: "framework"
+      description: "Flask Python framework"
+
+    # Ruby Frameworks
+    - pattern: "(?i)rails|ruby on rails"
+      template: "framework/rails.md"
+      category: "framework"
+      description: "Ruby on Rails"
+
+    # PHP Frameworks
+    - pattern: "(?i)laravel"
+      template: "framework/laravel.md"
+      category: "framework"
+      description: "Laravel PHP framework"
+
+    - pattern: "(?i)symfony"
+      template: "framework/symfony.md"
+      category: "framework"
+      description: "Symfony PHP framework"
+
+    # Java Frameworks
+    - pattern: "(?i)spring"
+      template: "framework/spring.md"
+      category: "framework"
+      description: "Spring Boot Java framework"
+
+    - pattern: "(?i)tomcat"
+      template: "web/tomcat.md"
+      category: "web"
+      description: "Apache Tomcat"
+
+    # JavaScript Frameworks
+    - pattern: "(?i)node\\.?js|express"
+      template: "framework/node.md"
+      category: "framework"
+      description: "Node.js / Express"
+
+    - pattern: "(?i)react"
+      template: "framework/react.md"
+      category: "framework"
+      description: "React frontend"
+
+    - pattern: "(?i)angular"
+      template: "framework/angular.md"
+      category: "framework"
+      description: "Angular frontend"
+
+    # APIs
+    - pattern: "(?i)graphql"
+      template: "api/graphql.md"
+      category: "api"
+      description: "GraphQL API"
+
+    - pattern: "(?i)rest.*api|restful"
+      template: "api/rest.md"
+      category: "api"
+      description: "REST API"
+
+    - pattern: "(?i)soap"
+      template: "api/soap.md"
+      category: "api"
+      description: "SOAP API"
+
+    - pattern: "(?i)grpc"
+      template: "api/grpc.md"
+      category: "api"
+      description: "gRPC API"
+
+    # Databases
+    - pattern: "(?i)mysql|mariadb"
+      template: "database/mysql.md"
+      category: "database"
+      description: "MySQL/MariaDB"
+
+    - pattern: "(?i)postgres|postgresql"
+      template: "database/postgresql.md"
+      category: "database"
+      description: "PostgreSQL"
+
+    - pattern: "(?i)mongodb|mongo"
+      template: "database/mongodb.md"
+      category: "database"
+      description: "MongoDB"
+
+    - pattern: "(?i)redis"
+      template: "database/redis.md"
+      category: "database"
+      description: "Redis"
+
+    - pattern: "(?i)elasticsearch"
+      template: "database/elasticsearch.md"
+      category: "database"
+      description: "Elasticsearch"
+
+    # Cloud Services
+    - pattern: "(?i)s3|amazon.*s3|aws.*s3"
+      template: "cloud/aws-s3.md"
+      category: "cloud"
+      description: "AWS S3"
+
+    - pattern: "(?i)azure.*blob|azure.*storage"
+      template: "cloud/azure-blob.md"
+      category: "cloud"
+      description: "Azure Blob Storage"
+
+    - pattern: "(?i)gcs|google.*cloud.*storage"
+      template: "cloud/gcp-storage.md"
+      category: "cloud"
+      description: "Google Cloud Storage"
+
+    - pattern: "(?i)cloudflare"
+      template: "cloud/cloudflare.md"
+      category: "cloud"
+      description: "Cloudflare"
+
+    # DevOps / CI/CD
+    - pattern: "(?i)jenkins"
+      template: "misc/jenkins.md"
+      category: "devops"
+      description: "Jenkins CI/CD"
+
+    - pattern: "(?i)gitlab"
+      template: "misc/gitlab.md"
+      category: "devops"
+      description: "GitLab"
+
+    - pattern: "(?i)docker"
+      template: "misc/docker.md"
+      category: "devops"
+      description: "Docker"
+
+    - pattern: "(?i)kubernetes|k8s"
+      template: "misc/kubernetes.md"
+      category: "devops"
+      description: "Kubernetes"
+
+  # Fallback templates when no specific match is found
+  fallbacks:
+    web: "web/default.md"
+    api: "api/rest.md"
+    database: "database/default.md"
+    framework: "web/default.md"
+    cms: "web/default.md"
+    cloud: "web/default.md"
+    devops: "misc/default.md"
+    default: "web/default.md"
+
+# Variable definitions
+variables:
+  # Required variables that must be provided by BBOT
+  required:
+    - host
+    - technology
+    - scan_date
+    - bbot_version
+
+  # Optional variables (may be empty/None)
+  optional:
+    - url
+    - ip_address
+    - ports
+    - vulnerabilities
+    - findings
+    - headers
+    - version
+    - description
+    - tags
+
+# Template validation rules
+validation:
+  # Maximum template file size in bytes (100KB)
+  max_template_size: 102400
+
+  # Allowed file extensions
+  allowed_extensions:
+    - ".md"
+    - ".markdown"
+
+  # Required sections in each template (h2 headers)
+  required_sections:
+    - "Manual Testing Checklist"
+    - "Tools & Commands"
+    - "References"
+
+  # Warn if template is missing these optional sections
+  recommended_sections:
+    - "Automated Findings"
+    - "Notes"
+
+# Metadata
+metadata:
+  version: "1.0.0"
+  created_date: "2025-10-14"
+  author: "BBOT Community"
+  license: "MIT"
+  repository: "https://github.com/yourusername/bbot-recon-templates"
